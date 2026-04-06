@@ -6,7 +6,9 @@ Fluxo automatizado O teste cobre as seguintes etapas: Login no aplicativo Acesso
 Estrutura do projeto O projeto foi estruturado utilizando o padrão Page Object, com separação por responsabilidades: login.page.js browse.page.js product.page.js cart.page.js checkout.page.js Os testes estão localizados em: test/specs/ios.checkout.spec.js
 
 Observação A execução dos testes não foi realizada localmente devido a limitações do ambiente. Testes iOS com Appium requerem: macOS Xcode Simulador iOS ou dispositivo físico O ambiente SauceLab apresentava certa instabildiade (talvez relacionado ao meu ambiente), o que não me permitia executar os testes com qualidade. Como este projeto foi desenvolvido em ambiente Windows, a suíte foi implementada e estruturada, porém não executada.
-**
+
+
+
 ****🚀 M30 - CI com GitHub Actions + BrowserStack**
 CI com GitHub Actions + BrowserStack
 Este projeto demonstra a configuração de integração contínua (CI) utilizando GitHub Actions para execução de testes automatizados mobile com WebdriverIO e BrowserStack.
