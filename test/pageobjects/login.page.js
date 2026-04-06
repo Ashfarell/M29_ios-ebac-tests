@@ -1,14 +1,22 @@
 class LoginPage {
+    get email() {
+        return $('~email') // substituir pelo valor correto do Inspector
+    }
 
-  get inputEmail() { return $('~email'); }
-  get inputSenha() { return $('~password'); }
-  get btnLogin() { return $('~login'); }
+    get password() {
+        return $('~password') // substituir
+    }
 
-  async login(email, senha) {
-    await this.inputEmail.setValue(email);
-    await this.inputSenha.setValue(senha);
-    await this.btnLogin.click();
-  }
+    get loginBtn() {
+        return $('~login-btn') // substituir
+    }
+
+    async login(user, pass) {
+        await this.email.waitForDisplayed({ timeout: 10000 })
+        await this.email.setValue(user)
+        await this.password.setValue(pass)
+        await this.loginBtn.click()
+    }
 }
 
-export default new LoginPage();
+export default new LoginPage()

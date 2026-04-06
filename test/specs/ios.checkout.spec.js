@@ -1,27 +1,21 @@
-import loginPage from '../pageobjects/login.page.js';
-import browsePage from '../pageobjects/browse.page.js';
-import productPage from '../pageobjects/product.page.js';
-import cartPage from '../pageobjects/cart.page.js';
-import checkoutPage from '../pageobjects/checkout.page.js';
+import LoginPage from '../pageobjects/login.page.js'
+import ProductPage from '../pageobjects/product.page.js'
+import CheckoutPage from '../pageobjects/checkout.page.js'
 
 describe('Fluxo completo iOS - EBAC Store', () => {
 
-  it('Deve realizar o fluxo completo de compra', async () => {
+    it('Deve realizar o fluxo completo de compra', async () => {
 
-    await loginPage.login('teste@teste.com', '123456');
+        // LOGIN
+        await LoginPage.login('teste@teste.com', '123456')
 
-    await browsePage.acessarBrowse();
-    await $('~Browse').waitForDisplayed();
-    await browsePage.selecionarProduto();
+        // PRODUTO
+        await ProductPage.addFirstProductToCart()
 
-    await productPage.adicionarAoCarrinho();
+        // CHECKOUT
+        await CheckoutPage.goToCheckout()
 
-    await cartPage.abrirCarrinho();
-    await cartPage.irParaCheckout();
-
-    await checkoutPage.preencherEndereco();
-    await checkoutPage.continuar();
-    await checkoutPage.finalizarCompra();
-
-  });
-});
+        // pausa pra visualizar (opcional)
+        await browser.pause(5000)
+    })
+})

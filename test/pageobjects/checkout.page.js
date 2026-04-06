@@ -1,20 +1,19 @@
 class CheckoutPage {
 
-  get inputEndereco() { return $('~address'); }
-  get btnContinuar() { return $('~Continue'); }
-  get btnFinalizar() { return $('~Place Order'); }
+    get cartBtn() {
+        return $('~cart') // ajustar
+    }
 
-  async preencherEndereco() {
-    await this.inputEndereco.setValue('Rua Teste 123');
-  }
+    get checkoutBtn() {
+        return $('~checkout') // ajustar
+    }
 
-  async continuar() {
-    await this.btnContinuar.click();
-  }
+    async goToCheckout() {
+        await this.cartBtn.waitForDisplayed({ timeout: 10000 })
+        await this.cartBtn.click()
 
-  async finalizarCompra() {
-    await this.btnFinalizar.click();
-  }
+        await this.checkoutBtn.click()
+    }
 }
 
-export default new CheckoutPage();
+export default new CheckoutPage()

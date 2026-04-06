@@ -1,10 +1,19 @@
 class ProductPage {
 
-  get btnAddCarrinho() { return $('~Add To Cart'); }
+    get firstProduct() {
+        return $('~product-1') // ajustar
+    }
 
-  async adicionarAoCarrinho() {
-    await this.btnAddCarrinho.click();
-  }
+    get addToCartBtn() {
+        return $('~add-to-cart') // ajustar
+    }
+
+    async addFirstProductToCart() {
+        await this.firstProduct.waitForDisplayed({ timeout: 10000 })
+        await this.firstProduct.click()
+
+        await this.addToCartBtn.click()
+    }
 }
 
-export default new ProductPage();
+export default new ProductPage()
