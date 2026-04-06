@@ -1,3 +1,4 @@
+## M29 - Testes iOS
  M29_Automação iOS - EBAC Store
  Descrição
 Este projeto contém uma suíte de testes automatizados para o fluxo completo de compra no aplicativo EBAC Store (iOS), utilizando WebDriverIO e Appium.
@@ -30,3 +31,26 @@ Xcode
 Simulador iOS ou dispositivo físico
 O ambiente SauceLab apresentava certa instabildiade (talvez relacionado ao meu ambiente), o que não me permitia executar os testes com qualidade.
 Como este projeto foi desenvolvido em ambiente Windows, a suíte foi implementada e estruturada, porém não executada.
+
+## 🚀 M30 - CI com GitHub Actions + BrowserStack
+## CI com GitHub Actions + BrowserStack
+
+Este projeto demonstra a configuração de integração contínua (CI) utilizando GitHub Actions para execução de testes automatizados mobile com WebdriverIO e BrowserStack.
+
+### 🔧 Tecnologias utilizadas
+* WebdriverIO
+* BrowserStack
+* GitHub Actions
+
+### 🚀 Pipeline
+O pipeline é executado automaticamente a cada push na branch `modulo-30`, realizando:
+* Instalação de dependências (`npm install`)
+* Execução dos testes automatizados (`npx wdio run wdio.conf.js`)
+* Integração com BrowserStack via variáveis de ambiente
+
+### ⚠️ Observação
+Os testes são executados corretamente no BrowserStack, porém falham na localização de elementos (ex: `~email`), pois não foi possível validar os seletores devido à ausência do Appium Inspector na versão gratuita (BrowserStack) e ambiente MacOS.
+O objetivo do exercício foi demonstrar a configuração da pipeline e integração com Device Farm.
+
+### 📌 Branch utilizada
+modulo-30
